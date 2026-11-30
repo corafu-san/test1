@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ARマーカーシート</title>
+<style>
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  body {
+    margin: 0;
+    padding: 20mm;
+    font-family: sans-serif;
+    font-size: 10px;
+  }
+  .sheet-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20mm;
+  }
+  .sheet {
+    width: 50mm;
+    height: 50mm;
+    border: 0.3mm solid #999;
+    position: relative;
+    box-sizing: border-box;
+  }
+  .marker {
+    position: absolute;
+    width: 10mm;
+    height: 10mm;
+  }
+  .marker svg {
+    width: 10mm;
+    height: 10mm;
+  }
+  .top-left     { top: 0;    left: 0; }
+  .top-right    { top: 0;    right: 0; }
+  .bottom-left  { bottom: 0; left: 0; }
+  .bottom-right { bottom: 0; right: 0; }
+  .center-mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8mm;
+    height: 8mm;
+    border-radius: 50%;
+    border: 0.3mm dashed #aaa;
+  }
+  .label {
+    text-align: center;
+    margin-top: 2mm;
+    font-size: 9px;
+    color: #666;
+  }
+  .instructions {
+    font-size: 10px;
+    color: #444;
+    margin-bottom: 10mm;
+    line-height: 1.6;
+  }
+  @media print {
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet-container">
+
+  <div class="instructions no-print">
+    <strong>印刷方法：</strong>ブラウザの印刷（Ctrl+P）→ 用紙サイズA4・余白なし・倍率100%で印刷してください。
+  </div>
+
+  <div>
+    <div class="sheet">
+      <!-- 左上: ID=0 -->
+      <div class="marker top-left">
+        <svg viewBox="0 0 6 6" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="10mm" height="10mm"><rect x="0" y="0" width="6" height="6" fill="black"></rect><rect width="1" height="1" x="1" y="1" fill="white"></rect><rect width="1.5" height="1" x="3" y="1" fill="white"></rect><rect width="1" height="1" x="4" y="1" fill="white"></rect><rect width="1" height="1.5" x="4" y="1" fill="white"></rect><rect width="1" height="1" x="2" y="2" fill="white"></rect><rect width="1" height="1" x="4" y="2" fill="white"></rect><rect width="1" height="1.5" x="4" y="2" fill="white"></rect><rect width="1.5" height="1" x="3" y="3" fill="white"></rect><rect width="1" height="1.5" x="3" y="3" fill="white"></rect><rect width="1" height="1" x="4" y="3" fill="white"></rect><rect width="1" height="1" x="3" y="4" fill="white"></rect></svg>
+      </div>
+      <!-- 右上: ID=1 -->
+      <div class="marker top-right">
+        <svg viewBox="0 0 6 6" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="10mm" height="10mm"><rect x="0" y="0" width="6" height="6" fill="black"></rect><rect width="1.5" height="1" x="1" y="2" fill="white"></rect><rect width="1" height="1.5" x="1" y="2" fill="white"></rect><rect width="1.5" height="1" x="2" y="2" fill="white"></rect><rect width="1.5" height="1" x="3" y="2" fill="white"></rect><rect width="1" height="1" x="4" y="2" fill="white"></rect><rect width="1" height="1.5" x="4" y="2" fill="white"></rect><rect width="1" height="1" x="1" y="3" fill="white"></rect><rect width="1" height="1.5" x="1" y="3" fill="white"></rect><rect width="1" height="1" x="4" y="3" fill="white"></rect><rect width="1" height="1" x="1" y="4" fill="white"></rect><rect width="1" height="1" x="3" y="4" fill="white"></rect></svg>
+      </div>
+      <!-- 左下: ID=2 -->
+      <div class="marker bottom-left">
+        <svg viewBox="0 0 6 6" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="10mm" height="10mm"><rect x="0" y="0" width="6" height="6" fill="black"></rect><rect width="1.5" height="1" x="3" y="1" fill="white"></rect><rect width="1" height="1.5" x="3" y="1" fill="white"></rect><rect width="1" height="1" x="4" y="1" fill="white"></rect><rect width="1" height="1.5" x="4" y="1" fill="white"></rect><rect width="1.5" height="1" x="3" y="2" fill="white"></rect><rect width="1" height="1.5" x="3" y="2" fill="white"></rect><rect width="1" height="1" x="4" y="2" fill="white"></rect><rect width="1" height="1" x="3" y="3" fill="white"></rect><rect width="1.5" height="1" x="1" y="4" fill="white"></rect><rect width="1" height="1" x="2" y="4" fill="white"></rect><rect width="1" height="1" x="4" y="4" fill="white"></rect></svg>
+      </div>
+      <!-- 右下: ID=3 -->
+      <div class="marker bottom-right">
+        <svg viewBox="0 0 6 6" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="10mm" height="10mm"><rect x="0" y="0" width="6" height="6" fill="black"></rect><rect width="1" height="1" x="1" y="1" fill="white"></rect><rect width="1" height="1.5" x="1" y="1" fill="white"></rect><rect width="1" height="1" x="4" y="1" fill="white"></rect><rect width="1" height="1.5" x="4" y="1" fill="white"></rect><rect width="1" height="1" x="1" y="2" fill="white"></rect><rect width="1" height="1" x="4" y="2" fill="white"></rect><rect width="1" height="1" x="2" y="3" fill="white"></rect><rect width="1" height="1.5" x="2" y="3" fill="white"></rect><rect width="1.5" height="1" x="2" y="4" fill="white"></rect><rect width="1" height="1" x="3" y="4" fill="white"></rect></svg>
+      </div>
+      <!-- 中央の丸い目印 -->
+      <div class="center-mark"></div>
+    </div>
+    <div class="label">ID: 0(左上) 1(右上) 2(左下) 3(右下)　サイズ: 50mm × 50mm</div>
+  </div>
+
+</div>
+</body>
+</html>
